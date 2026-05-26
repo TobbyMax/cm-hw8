@@ -1,0 +1,1477 @@
+@prefix : <http://example.org/amk#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ontouml: <http://example.org/ontouml#> .
+@base <http://example.org/amk> .
+
+<http://example.org/amk> rdf:type owl:Ontology ;
+                          rdfs:label "Архитектурно-музейный комплекс"@ru .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://example.org/ontouml#sourceCardinality
+ontouml:sourceCardinality rdf:type owl:AnnotationProperty .
+
+
+###  http://example.org/ontouml#stereotype
+ontouml:stereotype rdf:type owl:AnnotationProperty .
+
+
+###  http://example.org/ontouml#targetCardinality
+ontouml:targetCardinality rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+###  http://www.w3.org/2001/XMLSchema#gYear
+xsd:gYear rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/amk#ансамбльВключаетМузей
+:ансамбльВключаетМузей rdf:type owl:ObjectProperty ;
+                       rdfs:domain :АрхитектурныйАнсамбль ;
+                       rdfs:range :МузейУсадьба ;
+                       ontouml:sourceCardinality "1..*" ;
+                       ontouml:stereotype "componentOf" ;
+                       ontouml:targetCardinality "1" ;
+                       rdfs:label "ensemble includes museum"@en ,
+                                  "ансамбльВключаетМузей"@ru .
+
+
+###  http://example.org/amk#билетНаМероприятие
+:билетНаМероприятие rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Билет ;
+                    rdfs:range :Мероприятие ;
+                    rdfs:label "ticket for event"@en ,
+                               "билетНаМероприятие"@ru .
+
+
+###  http://example.org/amk#включаетЗдание
+:включаетЗдание rdf:type owl:ObjectProperty ;
+                rdfs:domain :АрхитектурныйАнсамбль ;
+                rdfs:range :Здание ;
+                rdfs:label "includes building"@en ,
+                           "включаетЗдание"@ru .
+
+
+###  http://example.org/amk#группаНаЭкскурсии
+:группаНаЭкскурсии rdf:type owl:ObjectProperty ;
+                   rdfs:domain :ЭкскурсионнаяГруппа ;
+                   rdfs:range :Экскурсия ;
+                   rdfs:label "group on excursion"@en ,
+                              "группаНаЭкскурсии"@ru .
+
+
+###  http://example.org/amk#имеетЗал
+:имеетЗал rdf:type owl:ObjectProperty ;
+          rdfs:domain :МузейУсадьба ;
+          rdfs:range :Зал ;
+          rdfs:label "has hall"@en ,
+                     "имеетЗал"@ru .
+
+
+###  http://example.org/amk#имеетМаршрут
+:имеетМаршрут rdf:type owl:ObjectProperty ;
+              rdfs:domain :Экскурсия ;
+              rdfs:range :МаршрутЭкскурсии ;
+              rdfs:label "has route"@en ,
+                         "имеетМаршрут"@ru .
+
+
+###  http://example.org/amk#имеетСтатусЭкспозиции
+:имеетСтатусЭкспозиции rdf:type owl:ObjectProperty ;
+                       rdfs:domain :Экспозиция ;
+                       rdfs:range :СтатусЭкспозиции ;
+                       rdfs:label "has exhibition status"@en ,
+                                  "имеетСтатусЭкспозиции"@ru .
+
+
+###  http://example.org/amk#имеетУчастника
+:имеетУчастника rdf:type owl:ObjectProperty ;
+                rdfs:domain :ЭкскурсионнаяГруппа ;
+                rdfs:range :Посетитель ;
+                rdfs:label "has participant"@en ,
+                           "имеетУчастника"@ru .
+
+
+###  http://example.org/amk#маршрутПроходитЧерезЗал
+:маршрутПроходитЧерезЗал rdf:type owl:ObjectProperty ;
+                         rdfs:domain :МаршрутЭкскурсии ;
+                         rdfs:range :Зал ;
+                         rdfs:label "route passes through hall"@en ,
+                                    "маршрутПроходитЧерезЗал"@ru .
+
+
+###  http://example.org/amk#мастерскаяПриМузее
+:мастерскаяПриМузее rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Мастерская ;
+                    rdfs:range :МузейУсадьба ;
+                    rdfs:label "workshop at museum"@en ,
+                               "мастерскаяПриМузее"@ru .
+
+
+###  http://example.org/amk#написанАвтором
+:написанАвтором rdf:type owl:ObjectProperty ;
+                rdfs:domain :Документ ;
+                rdfs:range :Писатель ;
+                rdfs:label "written by"@en ,
+                           "написанАвтором"@ru .
+
+
+###  http://example.org/amk#находитсяНаТерритории
+:находитсяНаТерритории rdf:type owl:ObjectProperty ;
+                       rdfs:domain :Парк ;
+                       rdfs:range :Территория ;
+                       rdfs:label "located on territory"@en ,
+                                  "находитсяНаТерритории"@ru .
+
+
+###  http://example.org/amk#покупаетБилет
+:покупаетБилет rdf:type owl:ObjectProperty ;
+               rdfs:domain :Посетитель ;
+               rdfs:range :Билет ;
+               rdfs:label "buys ticket"@en ,
+                          "покупаетБилет"@ru .
+
+
+###  http://example.org/amk#посещает
+:посещает rdf:type owl:ObjectProperty ;
+          rdfs:domain :Посетитель ;
+          rdfs:range :МузейУсадьба ;
+          ontouml:sourceCardinality "1..*" ;
+          ontouml:stereotype "participation" ;
+          ontouml:targetCardinality "1" ;
+          rdfs:label "visits"@en ,
+                     "посещает"@ru .
+
+
+###  http://example.org/amk#посещаетМероприятие
+:посещаетМероприятие rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Посетитель ;
+                     rdfs:range :Мероприятие ;
+                     rdfs:label "attends event"@en ,
+                                "посещаетМероприятие"@ru .
+
+
+###  http://example.org/amk#посещаетЭкспозицию
+:посещаетЭкспозицию rdf:type owl:ObjectProperty ;
+                    rdfs:domain :Экскурсия ;
+                    rdfs:range :Экспозиция ;
+                    rdfs:label "visits exhibition"@en ,
+                               "посещаетЭкспозицию"@ru .
+
+
+###  http://example.org/amk#проводит
+:проводит rdf:type owl:ObjectProperty ;
+          rdfs:domain :Экскурсовод ;
+          rdfs:range :Экскурсия ;
+          ontouml:sourceCardinality "1" ;
+          ontouml:stereotype "bringsAbout" ;
+          ontouml:targetCardinality "1" ;
+          rdfs:label "conducts"@en ,
+                     "проводит"@ru .
+
+
+###  http://example.org/amk#проводитсяВ
+:проводитсяВ rdf:type owl:ObjectProperty ;
+             rdfs:domain :Мероприятие ;
+             rdfs:range :МузейУсадьба ;
+             rdfs:label "held at"@en ,
+                        "проводитсяВ"@ru .
+
+
+###  http://example.org/amk#работаетВ
+:работаетВ rdf:type owl:ObjectProperty ;
+           rdfs:domain :РаботникМузея ;
+           rdfs:range :МузейУсадьба ;
+           rdfs:label "works at"@en ,
+                      "работаетВ"@ru .
+
+
+###  http://example.org/amk#расположенВЗале
+:расположенВЗале rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Экспонат ;
+                 rdfs:range :Зал ;
+                 rdfs:label "located in hall"@en ,
+                            "расположенВЗале"@ru .
+
+
+###  http://example.org/amk#расположенВЗдании
+:расположенВЗдании rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Зал ;
+                   rdfs:range :Здание ;
+                   rdfs:label "located in building"@en ,
+                              "расположенВЗдании"@ru .
+
+
+###  http://example.org/amk#расположеноНа
+:расположеноНа rdf:type owl:ObjectProperty ;
+               rdfs:domain :МузейУсадьба ;
+               rdfs:range :Территория ;
+               rdfs:label "located on"@en ,
+                          "расположеноНа"@ru .
+
+
+###  http://example.org/amk#реставрирует
+:реставрирует rdf:type owl:ObjectProperty ;
+              rdfs:domain :Реставратор ;
+              rdfs:range :МатериальныйОбъект ;
+              rdfs:label "restores"@en ,
+                         "реставрирует"@ru .
+
+
+###  http://example.org/amk#содержит
+:содержит rdf:type owl:ObjectProperty ;
+          rdfs:domain :Экспозиция ;
+          rdfs:range :Экспонат ;
+          ontouml:sourceCardinality "1..*" ;
+          ontouml:stereotype "componentOf" ;
+          ontouml:targetCardinality "1" ;
+          rdfs:label "contains"@en ,
+                     "содержит"@ru .
+
+
+###  http://example.org/amk#участвуетВЭкскурсии
+:участвуетВЭкскурсии rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Посетитель ;
+                     rdfs:range :Экскурсия ;
+                     ontouml:sourceCardinality "1..*" ;
+                     ontouml:stereotype "participation" ;
+                     ontouml:targetCardinality "0..*" ;
+                     rdfs:label "participates in excursion"@en ,
+                                "участвуетВЭкскурсии"@ru .
+
+
+###  http://example.org/amk#читаетЛекцию
+:читаетЛекцию rdf:type owl:ObjectProperty ;
+              rdfs:domain :ПриглашенныйСпециалист ;
+              rdfs:range :Лекция ;
+              rdfs:label "gives lecture"@en ,
+                         "читаетЛекцию"@ru .
+
+
+###  http://example.org/amk#экспозицияВМузее
+:экспозицияВМузее rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Экспозиция ;
+                  rdfs:range :МузейУсадьба ;
+                  ontouml:sourceCardinality "0..*" ;
+                  ontouml:stereotype "mediation" ;
+                  ontouml:targetCardinality "1" ;
+                  rdfs:label "exhibition in museum"@en ,
+                             "экспозиция в музее"@ru .
+
+
+###  http://example.org/amk#являетсяКультурнымНаследием
+:являетсяКультурнымНаследием rdf:type owl:ObjectProperty ;
+                             rdfs:domain :МатериальныйОбъект ;
+                             rdfs:range :КультурноеНаследие ;
+                             rdfs:label "is cultural heritage"@en ,
+                                        "являетсяКультурнымНаследием"@ru .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/amk#email
+:email rdf:type owl:DatatypeProperty ;
+       rdfs:domain :Человек ;
+       rdfs:range xsd:string ;
+       rdfs:label "email"@ru .
+
+
+###  http://example.org/amk#ФИО
+:ФИО rdf:type owl:DatatypeProperty ;
+     rdfs:domain :Человек ;
+     rdfs:range xsd:string ;
+     rdfs:label "ФИО"@ru .
+
+
+###  http://example.org/amk#авторДокумента
+:авторДокумента rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Документ ;
+                rdfs:range xsd:string ;
+                rdfs:label "автор документа"@ru .
+
+
+###  http://example.org/amk#адрес
+:адрес rdf:type owl:DatatypeProperty ;
+       rdfs:domain :МузейУсадьба ;
+       rdfs:range xsd:string ;
+       rdfs:label "адрес"@ru .
+
+
+###  http://example.org/amk#вместимость
+:вместимость rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Зал ;
+             rdfs:range xsd:integer ;
+             rdfs:label "вместимость"@ru .
+
+
+###  http://example.org/amk#годОснования
+:годОснования rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Парк ;
+              rdfs:range xsd:gYear ;
+              rdfs:label "год основания"@ru .
+
+
+###  http://example.org/amk#годПостройки
+:годПостройки rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Здание ;
+              rdfs:range xsd:gYear ;
+              rdfs:label "год постройки"@ru .
+
+
+###  http://example.org/amk#годСоздания
+:годСоздания rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Экспонат ;
+             rdfs:range xsd:gYear ;
+             rdfs:label "год создания"@ru .
+
+
+###  http://example.org/amk#годыЖизни
+:годыЖизни rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Писатель ;
+           rdfs:range xsd:string ;
+           rdfs:label "годы жизни"@ru .
+
+
+###  http://example.org/amk#датаОткрытия
+:датаОткрытия rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Экспозиция ;
+              rdfs:range xsd:date ;
+              rdfs:label "дата открытия"@ru .
+
+
+###  http://example.org/amk#датаПокупки
+:датаПокупки rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Билет ;
+             rdfs:range xsd:dateTime ;
+             rdfs:label "дата покупки"@ru .
+
+
+###  http://example.org/amk#датаПроведения
+:датаПроведения rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Мероприятие ;
+                rdfs:range xsd:dateTime ;
+                rdfs:label "дата проведения"@ru .
+
+
+###  http://example.org/amk#датаРождения
+:датаРождения rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Человек ;
+              rdfs:range xsd:date ;
+              rdfs:label "дата рождения"@ru .
+
+
+###  http://example.org/amk#датаЭкскурсии
+:датаЭкскурсии rdf:type owl:DatatypeProperty ;
+               rdfs:domain :ЭкскурсионнаяГруппа ;
+               rdfs:range xsd:dateTime ;
+               rdfs:label "дата экскурсии"@ru .
+
+
+###  http://example.org/amk#длительностьМин
+:длительностьМин rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Мероприятие ;
+                 rdfs:range xsd:integer ;
+                 rdfs:label "длительность (мин.)"@ru .
+
+
+###  http://example.org/amk#должность
+:должность rdf:type owl:DatatypeProperty ;
+           rdfs:domain :РаботникМузея ;
+           rdfs:range xsd:string ;
+           rdfs:label "должность"@ru .
+
+
+###  http://example.org/amk#доступностьДляМаломобильных
+:доступностьДляМаломобильных rdf:type owl:DatatypeProperty ;
+                             rdfs:domain :МаршрутЭкскурсии ;
+                             rdfs:range xsd:boolean ;
+                             rdfs:label "доступность для маломобильных"@ru .
+
+
+###  http://example.org/amk#жанр
+:жанр rdf:type owl:DatatypeProperty ;
+      rdfs:domain :Документ ;
+      rdfs:range xsd:string ;
+      rdfs:label "жанр"@ru .
+
+
+###  http://example.org/amk#инвентарныйНомер
+:инвентарныйНомер rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Экспонат ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "инвентарный номер"@ru .
+
+
+###  http://example.org/amk#количествоДеревьев
+:количествоДеревьев rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Парк ;
+                    rdfs:range xsd:integer ;
+                    rdfs:label "количество деревьев"@ru .
+
+
+###  http://example.org/amk#количествоПроизведений
+:количествоПроизведений rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :Писатель ;
+                        rdfs:range xsd:integer ;
+                        rdfs:label "количество произведений"@ru .
+
+
+###  http://example.org/amk#количествоРабочихМест
+:количествоРабочихМест rdf:type owl:DatatypeProperty ;
+                       rdfs:domain :Мастерская ;
+                       rdfs:range xsd:integer ;
+                       rdfs:label "количество рабочих мест"@ru .
+
+
+###  http://example.org/amk#количествоСтраниц
+:количествоСтраниц rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :Документ ;
+                   rdfs:range xsd:integer ;
+                   rdfs:label "количество страниц"@ru .
+
+
+###  http://example.org/amk#количествоТочек
+:количествоТочек rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :МаршрутЭкскурсии ;
+                 rdfs:range xsd:integer ;
+                 rdfs:label "количество точек"@ru .
+
+
+###  http://example.org/amk#количествоЭкспонатов
+:количествоЭкспонатов rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :Экспозиция ;
+                      rdfs:range xsd:integer ;
+                      rdfs:label "количество экспонатов"@ru .
+
+
+###  http://example.org/amk#литературноеНаправление
+:литературноеНаправление rdf:type owl:DatatypeProperty ;
+                         rdfs:domain :Писатель ;
+                         rdfs:range xsd:string ;
+                         rdfs:label "литературное направление"@ru .
+
+
+###  http://example.org/amk#максРазмерГруппы
+:максРазмерГруппы rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Мероприятие ;
+                  rdfs:range xsd:integer ;
+                  rdfs:label "макс. размер группы"@ru .
+
+
+###  http://example.org/amk#материал
+:материал rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Экспонат ;
+          rdfs:range xsd:string ;
+          rdfs:label "материал"@ru .
+
+
+###  http://example.org/amk#название
+:название rdf:type owl:DatatypeProperty ;
+          rdfs:domain owl:Thing ;
+          rdfs:range xsd:string ;
+          rdfs:label "название"@ru .
+
+
+###  http://example.org/amk#номерБилета
+:номерБилета rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Билет ;
+             rdfs:range xsd:string ;
+             rdfs:label "номер билета"@ru .
+
+
+###  http://example.org/amk#описание
+:описание rdf:type owl:DatatypeProperty ;
+          rdfs:domain owl:Thing ;
+          rdfs:range xsd:string ;
+          rdfs:label "описание"@ru .
+
+
+###  http://example.org/amk#оснащение
+:оснащение rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Мастерская ;
+           rdfs:range xsd:string ;
+           rdfs:label "оснащение"@ru .
+
+
+###  http://example.org/amk#площадьГа
+:площадьГа rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Территория ;
+           rdfs:range xsd:decimal ;
+           rdfs:label "площадь (га)"@ru .
+
+
+###  http://example.org/amk#площадьМ2
+:площадьМ2 rdf:type owl:DatatypeProperty ;
+           rdfs:domain :МатериальныйОбъект ;
+           rdfs:range xsd:decimal ;
+           rdfs:label "площадь (м²)"@ru .
+
+
+###  http://example.org/amk#размерГруппы
+:размерГруппы rdf:type owl:DatatypeProperty ;
+              rdfs:domain :ЭкскурсионнаяГруппа ;
+              rdfs:range xsd:integer ;
+              rdfs:label "размер группы"@ru .
+
+
+###  http://example.org/amk#расстояниеКм
+:расстояниеКм rdf:type owl:DatatypeProperty ;
+              rdfs:domain :МаршрутЭкскурсии ;
+              rdfs:range xsd:decimal ;
+              rdfs:label "расстояние (км)"@ru .
+
+
+###  http://example.org/amk#состояние
+:состояние rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Экспонат ;
+           rdfs:range xsd:string ;
+           rdfs:label "состояние"@ru .
+
+
+###  http://example.org/amk#специализация
+:специализация rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Мастерская ;
+               rdfs:range xsd:string ;
+               rdfs:label "специализация"@ru .
+
+
+###  http://example.org/amk#стажЛет
+:стажЛет rdf:type owl:DatatypeProperty ;
+         rdfs:domain :РаботникМузея ;
+         rdfs:range xsd:integer ;
+         rdfs:label "стаж (лет)"@ru .
+
+
+###  http://example.org/amk#стоимостьРуб
+:стоимостьРуб rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Мероприятие ;
+              rdfs:range xsd:decimal ;
+              rdfs:label "стоимость (руб.)"@ru .
+
+
+###  http://example.org/amk#табельныйНомер
+:табельныйНомер rdf:type owl:DatatypeProperty ;
+                rdfs:domain :РаботникМузея ;
+                rdfs:range xsd:string ;
+                rdfs:label "табельный номер"@ru .
+
+
+###  http://example.org/amk#телефон
+:телефон rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Человек ;
+         rdfs:range xsd:string ;
+         rdfs:label "телефон"@ru .
+
+
+###  http://example.org/amk#тема
+:тема rdf:type owl:DatatypeProperty ;
+      rdfs:domain :Лекция ;
+      rdfs:range xsd:string ;
+      rdfs:label "тема"@ru .
+
+
+###  http://example.org/amk#тематика
+:тематика rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Зал ;
+          rdfs:range xsd:string ;
+          rdfs:label "тематика"@ru .
+
+
+###  http://example.org/amk#типБилета
+:типБилета rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Билет ;
+           rdfs:range xsd:string ;
+           rdfs:label "тип билета"@ru .
+
+
+###  http://example.org/amk#типОзеленения
+:типОзеленения rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Парк ;
+               rdfs:range xsd:string ;
+               rdfs:label "тип озеленения"@ru .
+
+
+###  http://example.org/amk#требуетсяРегистрация
+:требуетсяРегистрация rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :Лекция ;
+                      rdfs:range xsd:boolean ;
+                      rdfs:label "требуется регистрация"@ru .
+
+
+###  http://example.org/amk#целеваяАудитория
+:целеваяАудитория rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Лекция ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "целевая аудитория"@ru .
+
+
+###  http://example.org/amk#часыРаботы
+:часыРаботы rdf:type owl:DatatypeProperty ;
+            rdfs:domain :МузейУсадьба ;
+            rdfs:range xsd:string ;
+            rdfs:label "часы работы"@ru .
+
+
+###  http://example.org/amk#этаж
+:этаж rdf:type owl:DatatypeProperty ;
+      rdfs:domain :Зал ;
+      rdfs:range xsd:integer ;
+      rdfs:label "этаж"@ru .
+
+
+###  http://example.org/amk#этажность
+:этажность rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Здание ;
+           rdfs:range xsd:integer ;
+           rdfs:label "этажность"@ru .
+
+
+###  http://example.org/amk#язык
+:язык rdf:type owl:DatatypeProperty ;
+      rdfs:domain :Мероприятие ;
+      rdfs:range xsd:string ;
+      rdfs:label "язык"@ru .
+
+
+###  http://example.org/amk#языкЭкскурсии
+:языкЭкскурсии rdf:type owl:DatatypeProperty ;
+               rdfs:domain :ЭкскурсионнаяГруппа ;
+               rdfs:range xsd:string ;
+               rdfs:label "язык экскурсии"@ru .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/amk#АрхитектурныйАнсамбль
+:АрхитектурныйАнсамбль rdf:type owl:Class ;
+                       ontouml:stereotype "mixin" ;
+                       rdfs:label "Architectural Ensemble"@en ,
+                                  "АрхитектурныйАнсамбль"@ru .
+
+
+###  http://example.org/amk#Билет
+:Билет rdf:type owl:Class ;
+       rdfs:subClassOf :МатериальныйОбъект ;
+       ontouml:stereotype "kind" ;
+       rdfs:label "Ticket"@en ,
+                  "Билет"@ru .
+
+
+###  http://example.org/amk#Документ
+:Документ rdf:type owl:Class ;
+          rdfs:subClassOf :Экспонат ;
+          ontouml:stereotype "subkind" ;
+          rdfs:label "Document"@en ,
+                     "Документ"@ru .
+
+
+###  http://example.org/amk#Досуг
+:Досуг rdf:type owl:Class ;
+       ontouml:stereotype "kind" ;
+       rdfs:label "Leisure"@en ,
+                  "Досуг"@ru .
+
+
+###  http://example.org/amk#Зал
+:Зал rdf:type owl:Class ;
+     rdfs:subClassOf :МатериальныйОбъект ;
+     ontouml:stereotype "kind" ;
+     rdfs:label "Hall"@en ,
+                "Зал"@ru .
+
+
+###  http://example.org/amk#Здание
+:Здание rdf:type owl:Class ;
+        rdfs:subClassOf :МатериальныйОбъект ;
+        ontouml:stereotype "kind" ;
+        rdfs:label "Building"@en ,
+                   "Здание"@ru .
+
+
+###  http://example.org/amk#Искусствовед
+:Искусствовед rdf:type owl:Class ;
+              rdfs:subClassOf :ПриглашенныйСпециалист .
+
+
+###  http://example.org/amk#Историк
+:Историк rdf:type owl:Class ;
+         rdfs:subClassOf :ПриглашенныйСпециалист .
+
+
+###  http://example.org/amk#Конференция
+:Конференция rdf:type owl:Class ;
+             rdfs:subClassOf :Мероприятие ;
+             ontouml:stereotype "subkind" ;
+             rdfs:label "Conference"@en ,
+                        "Конференция"@ru .
+
+
+###  http://example.org/amk#КультурноеНаследие
+:КультурноеНаследие rdf:type owl:Class ;
+                    ontouml:stereotype "kind" ;
+                    rdfs:label "Cultural Heritage"@en ,
+                               "КультурноеНаследие"@ru .
+
+
+###  http://example.org/amk#Лекция
+:Лекция rdf:type owl:Class ;
+        rdfs:subClassOf :Мероприятие ;
+        ontouml:stereotype "subkind" ;
+        rdfs:label "Lecture"@en ,
+                   "Лекция"@ru .
+
+
+###  http://example.org/amk#МаршрутЭкскурсии
+:МаршрутЭкскурсии rdf:type owl:Class ;
+                  ontouml:stereotype "kind" ;
+                  rdfs:label "Excursion Route"@en ,
+                             "МаршрутЭкскурсии"@ru .
+
+
+###  http://example.org/amk#Мастерская
+:Мастерская rdf:type owl:Class ;
+            rdfs:subClassOf :Здание ;
+            ontouml:stereotype "subkind" ;
+            rdfs:label "Workshop"@en ,
+                       "Мастерская"@ru .
+
+
+###  http://example.org/amk#МатериальныйОбъект
+:МатериальныйОбъект rdf:type owl:Class ;
+                    ontouml:stereotype "category" ;
+                    rdfs:label "Material Object"@en ,
+                               "МатериальныйОбъект"@ru .
+
+
+###  http://example.org/amk#Мероприятие
+:Мероприятие rdf:type owl:Class ;
+             ontouml:stereotype "kind" ;
+             rdfs:label "Event"@en ,
+                        "Мероприятие"@ru .
+
+
+###  http://example.org/amk#МузейУсадьба
+:МузейУсадьба rdf:type owl:Class ;
+              rdfs:subClassOf :Здание ;
+              ontouml:stereotype "subkind" ;
+              rdfs:label "Museum Estate"@en ,
+                         "МузейУсадьба"@ru .
+
+
+###  http://example.org/amk#Парк
+:Парк rdf:type owl:Class ;
+      rdfs:subClassOf :Территория ;
+      ontouml:stereotype "subkind" ;
+      rdfs:label "Park"@en ,
+                 "Парк"@ru .
+
+
+###  http://example.org/amk#Писатель
+:Писатель rdf:type owl:Class ;
+          rdfs:subClassOf :Человек ;
+          ontouml:stereotype "subkind" ;
+          rdfs:label "Writer"@en ,
+                     "Писатель"@ru .
+
+
+###  http://example.org/amk#Посетитель
+:Посетитель rdf:type owl:Class ;
+            rdfs:subClassOf :Человек ;
+            ontouml:stereotype "role" ;
+            rdfs:label "Visitor"@en ,
+                       "Посетитель"@ru .
+
+
+###  http://example.org/amk#ПриглашенныйСпециалист
+:ПриглашенныйСпециалист rdf:type owl:Class ;
+                        rdfs:subClassOf :Человек ;
+                        ontouml:stereotype "subkind" ;
+                        rdfs:label "External specialist"@en ,
+                                   "ПриглашенныйСпециалист"@ru .
+
+
+###  http://example.org/amk#РаботникМузея
+:РаботникМузея rdf:type owl:Class ;
+               rdfs:subClassOf :Человек ;
+               ontouml:stereotype "role" ;
+               rdfs:label "Museum Staff"@en ,
+                          "РаботникМузея"@ru .
+
+
+###  http://example.org/amk#Реставратор
+:Реставратор rdf:type owl:Class ;
+             rdfs:subClassOf :РаботникМузея ;
+             ontouml:stereotype "role" ;
+             rdfs:label "Restorer"@en ,
+                        "Реставратор"@ru .
+
+
+###  http://example.org/amk#СтатусЭкспозиции
+:СтатусЭкспозиции rdf:type owl:Class ;
+                  ontouml:stereotype "kind" ;
+                  rdfs:label "Exhibition Status"@en ,
+                             "СтатусЭкспозиции"@ru .
+
+
+###  http://example.org/amk#Территория
+:Территория rdf:type owl:Class ;
+            ontouml:stereotype "kind" ;
+            rdfs:label "Territory"@en ,
+                       "Территория"@ru .
+
+
+###  http://example.org/amk#Человек
+:Человек rdf:type owl:Class ;
+         rdfs:subClassOf :МатериальныйОбъект ;
+         ontouml:stereotype "kind" ;
+         rdfs:label "Person"@en ,
+                    "Человек"@ru .
+
+
+###  http://example.org/amk#ЭкскурсионнаяГруппа
+:ЭкскурсионнаяГруппа rdf:type owl:Class ;
+                     ontouml:stereotype "kind" ;
+                     rdfs:label "Excursion Group"@en ,
+                                "ЭкскурсионнаяГруппа"@ru .
+
+
+###  http://example.org/amk#Экскурсия
+:Экскурсия rdf:type owl:Class ;
+           rdfs:subClassOf :Мероприятие ;
+           ontouml:stereotype "subkind" ;
+           rdfs:label "Excursion"@en ,
+                      "Экскурсия"@ru .
+
+
+###  http://example.org/amk#Экскурсовод
+:Экскурсовод rdf:type owl:Class ;
+             rdfs:subClassOf :РаботникМузея ;
+             ontouml:stereotype "role" ;
+             rdfs:label "Guide"@en ,
+                        "Экскурсовод"@ru .
+
+
+###  http://example.org/amk#Экспозиция
+:Экспозиция rdf:type owl:Class ;
+            ontouml:stereotype "mixin" ;
+            rdfs:label "Exhibition"@en ,
+                       "Экспозиция"@ru .
+
+
+###  http://example.org/amk#ЭкспозицияЗакрытаДляПосещения
+:ЭкспозицияЗакрытаДляПосещения rdf:type owl:Class ;
+                               rdfs:subClassOf :СтатусЭкспозиции ;
+                               ontouml:stereotype "phase" ;
+                               rdfs:label "Exhibition Closed"@en ,
+                                          "ЭкспозицияЗакрытаДляПосещения"@ru .
+
+
+###  http://example.org/amk#ЭкспозицияОткрытаДляПосещения
+:ЭкспозицияОткрытаДляПосещения rdf:type owl:Class ;
+                               rdfs:subClassOf :СтатусЭкспозиции ;
+                               ontouml:stereotype "phase" ;
+                               rdfs:label "Exhibition Open"@en ,
+                                          "ЭкспозицияОткрытаДляПосещения"@ru .
+
+
+###  http://example.org/amk#ЭкспозицияРазрабатывается
+:ЭкспозицияРазрабатывается rdf:type owl:Class ;
+                           rdfs:subClassOf :СтатусЭкспозиции ;
+                           ontouml:stereotype "phase" ;
+                           rdfs:label "Exhibition In Development"@en ,
+                                      "ЭкспозицияРазрабатывается"@ru .
+
+
+###  http://example.org/amk#Экспонат
+:Экспонат rdf:type owl:Class ;
+          rdfs:subClassOf :МатериальныйОбъект ;
+          ontouml:stereotype "kind" ;
+          rdfs:label "Exhibit"@en ,
+                     "Экспонат"@ru .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/amk#АнсамбльУсадьбы
+:АнсамбльУсадьбы rdf:type owl:NamedIndividual ,
+                          :АрхитектурныйАнсамбль ;
+                 :ансамбльВключаетМузей :УсадьбаПисателя ,
+                                        :ФлигельУсадьбы ;
+                 :являетсяКультурнымНаследием :ОбъектФедеральногоЗначения ;
+                 :название "Архитектурный ансамбль усадьбы"^^xsd:string ;
+                 :описание "Комплекс зданий и парковая зона."^^xsd:string .
+
+
+###  http://example.org/amk#Билет0001
+:Билет0001 rdf:type owl:NamedIndividual ,
+                    :Билет ;
+           :билетНаМероприятие :ЭкскурсияИстория ;
+           :датаПокупки "2026-04-26T10:15:00"^^xsd:dateTime ;
+           :номерБилета "0001"^^xsd:string ;
+           :стоимостьРуб 450.00 ;
+           :типБилета "экскурсия"^^xsd:string .
+
+
+###  http://example.org/amk#Билет0002
+:Билет0002 rdf:type owl:NamedIndividual ,
+                    :Билет ;
+           :билетНаМероприятие :ЭкскурсияЛитМаршрут ;
+           :датаПокупки "2026-04-26T11:05:00"^^xsd:dateTime ;
+           :номерБилета "0002"^^xsd:string ;
+           :стоимостьРуб 550.00 ;
+           :типБилета "экскурсия"^^xsd:string .
+
+
+###  http://example.org/amk#Билет0003
+:Билет0003 rdf:type owl:NamedIndividual ,
+                    :Билет ;
+           :билетНаМероприятие :ЛекцияОТворчестве ;
+           :датаПокупки "2026-04-27T09:30:00"^^xsd:dateTime ;
+           :номерБилета "0003"^^xsd:string ;
+           :стоимостьРуб 200.00 ;
+           :типБилета "лекция"^^xsd:string .
+
+
+###  http://example.org/amk#ГруппаАнгл
+:ГруппаАнгл rdf:type owl:NamedIndividual ,
+                     :ЭкскурсионнаяГруппа ;
+            :группаНаЭкскурсии :ЭкскурсияИстория ;
+            :датаЭкскурсии "2026-05-01T12:00:00"^^xsd:dateTime ;
+            :название "Группа «English»"^^xsd:string ;
+            :размерГруппы 10 ;
+            :языкЭкскурсии "английский"^^xsd:string .
+
+
+###  http://example.org/amk#ГруппаВечер
+:ГруппаВечер rdf:type owl:NamedIndividual ,
+                      :ЭкскурсионнаяГруппа ;
+             :группаНаЭкскурсии :ЭкскурсияЛитМаршрут ;
+             :имеетУчастника :Петрова ;
+             :датаЭкскурсии "2026-04-26T16:00:00"^^xsd:dateTime ;
+             :название "Группа «Вечер»"^^xsd:string ;
+             :размерГруппы 12 ;
+             :языкЭкскурсии "русский"^^xsd:string .
+
+
+###  http://example.org/amk#ГруппаУтро
+:ГруппаУтро rdf:type owl:NamedIndividual ,
+                     :ЭкскурсионнаяГруппа ;
+            :группаНаЭкскурсии :ЭкскурсияИстория ;
+            :имеетУчастника :Иванов ;
+            :датаЭкскурсии "2026-04-26T10:00:00"^^xsd:dateTime ;
+            :название "Группа «Утро»"^^xsd:string ;
+            :размерГруппы 18 ;
+            :языкЭкскурсии "русский"^^xsd:string .
+
+
+###  http://example.org/amk#ДневникПушкина
+:ДневникПушкина rdf:type owl:NamedIndividual ,
+                         :Документ ;
+                :написанАвтором :Пушкин ;
+                :расположенВЗале :ЗалАрхив ;
+                :авторДокумента "Пушкин Александр Сергеевич"^^xsd:string ;
+                :годСоздания "1833"^^xsd:gYear ;
+                :жанр "дневник"^^xsd:string ;
+                :инвентарныйНомер "DOC-003"^^xsd:string ;
+                :количествоСтраниц 96 ;
+                :название "Дневник А.С. Пушкина (1833–1835)"^^xsd:string .
+
+
+###  http://example.org/amk#ЗалАрхив
+:ЗалАрхив rdf:type owl:NamedIndividual ,
+                   :Зал ;
+          :расположенВЗдании :УсадьбаПисателя ;
+          :вместимость 12 ;
+          :название "Зал «Архив»"^^xsd:string ;
+          :площадьМ2 38.0 ;
+          :тематика "документы и рукописи"^^xsd:string ;
+          :этаж 1 .
+
+
+###  http://example.org/amk#ЗалКабинет
+:ЗалКабинет rdf:type owl:NamedIndividual ,
+                     :Зал ;
+            :расположенВЗдании :УсадьбаПисателя ;
+            :вместимость 15 ;
+            :название "Зал «Кабинет писателя»"^^xsd:string ;
+            :площадьМ2 45.0 ;
+            :тематика "мемориальный интерьер"^^xsd:string ;
+            :этаж 2 .
+
+
+###  http://example.org/amk#ЗалПарадный
+:ЗалПарадный rdf:type owl:NamedIndividual ,
+                      :Зал ;
+             :расположенВЗдании :УсадьбаПисателя ;
+             :вместимость 50 ;
+             :название "Парадный зал"^^xsd:string ;
+             :площадьМ2 80.0 ;
+             :тематика "приёмы и конференции"^^xsd:string ;
+             :этаж 1 .
+
+
+###  http://example.org/amk#Иванов
+:Иванов rdf:type owl:NamedIndividual ,
+                 :Посетитель ;
+        :покупаетБилет :Билет0001 ;
+        :посещает :УсадьбаПисателя ;
+        :посещаетМероприятие :ЭкскурсияИстория ;
+        :email "ivanov@example.org"^^xsd:string ;
+        :ФИО "Иванов Пётр Николаевич"^^xsd:string ;
+        :телефон "+7-900-777-88-99"^^xsd:string .
+
+
+###  http://example.org/amk#КонференцияЛитНаследие
+:КонференцияЛитНаследие rdf:type owl:NamedIndividual ,
+                                 :Конференция ;
+                        :проводитсяВ :УсадьбаПисателя ;
+                        :датаПроведения "2026-09-20T11:00:00"^^xsd:dateTime ;
+                        :длительностьМин 180 ;
+                        :название "Конференция «Литературное наследие»"^^xsd:string ;
+                        :стоимостьРуб 0.00 .
+
+
+###  http://example.org/amk#КонференцияМузейноеДело
+:КонференцияМузейноеДело rdf:type owl:NamedIndividual ,
+                                  :Конференция ;
+                         :проводитсяВ :УсадьбаПисателя ;
+                         :датаПроведения "2026-06-15T10:00:00"^^xsd:dateTime ;
+                         :длительностьМин 240 ;
+                         :название "Конференция «Музейное дело в XXI веке»"^^xsd:string ;
+                         :стоимостьРуб 0.00 .
+
+
+###  http://example.org/amk#КреслоПисателя
+:КреслоПисателя rdf:type owl:NamedIndividual ,
+                         :Экспонат ;
+                :расположенВЗале :ЗалКабинет ;
+                :годСоздания "1888"^^xsd:gYear ;
+                :инвентарныйНомер "EXP-003"^^xsd:string ;
+                :материал "дерево, кожа"^^xsd:string ;
+                :название "Кресло писателя"^^xsd:string ;
+                :состояние "удовлетворительное"^^xsd:string .
+
+
+###  http://example.org/amk#Кузнецов
+:Кузнецов rdf:type owl:NamedIndividual ,
+                   :Экскурсовод ;
+          :проводит :ЭкскурсияЛитМаршрут ;
+          :работаетВ :УсадьбаПисателя ;
+          :ФИО "Кузнецов Илья Павлович"^^xsd:string ;
+          :должность "экскурсовод"^^xsd:string ;
+          :стажЛет 3 ;
+          :табельныйНомер "EMP-102"^^xsd:string ;
+          :телефон "+7-900-444-55-66"^^xsd:string .
+
+
+###  http://example.org/amk#ЛекцияДетскаяПрограмма
+:ЛекцияДетскаяПрограмма rdf:type owl:NamedIndividual ,
+                                 :Лекция ;
+                        :проводитсяВ :УсадьбаПисателя ;
+                        :длительностьМин 45 ;
+                        :название "Лекция «Как жили в усадьбе» (детская)"^^xsd:string ;
+                        :стоимостьРуб 100.00 ;
+                        :тема "Повседневная жизнь обитателей усадьбы"^^xsd:string ;
+                        :требуетсяРегистрация "true"^^xsd:boolean ;
+                        :целеваяАудитория "дети 7–12 лет"^^xsd:string .
+
+
+###  http://example.org/amk#ЛекцияОТворчестве
+:ЛекцияОТворчестве rdf:type owl:NamedIndividual ,
+                            :Лекция ;
+                   :проводитсяВ :УсадьбаПисателя ;
+                   :длительностьМин 90 ;
+                   :название "Лекция «Творческий путь А.С. Пушкина»"^^xsd:string ;
+                   :стоимостьРуб 200.00 ;
+                   :тема "Биография и литературное наследие А.С. Пушкина"^^xsd:string ;
+                   :требуетсяРегистрация "true"^^xsd:boolean ;
+                   :целеваяАудитория "широкая публика"^^xsd:string .
+
+
+###  http://example.org/amk#ЛекцияОбАрхитектуре
+:ЛекцияОбАрхитектуре rdf:type owl:NamedIndividual ,
+                              :Лекция ;
+                     :проводитсяВ :УсадьбаПисателя ;
+                     :длительностьМин 60 ;
+                     :название "Лекция «Архитектура русской усадьбы»"^^xsd:string ;
+                     :стоимостьРуб 150.00 ;
+                     :тема "Стили и особенности усадебной архитектуры XIX века"^^xsd:string ;
+                     :требуетсяРегистрация "false"^^xsd:boolean ;
+                     :целеваяАудитория "студенты, архитекторы"^^xsd:string .
+
+
+###  http://example.org/amk#ЛиповаяАллея
+:ЛиповаяАллея rdf:type owl:NamedIndividual ,
+                       :Парк ;
+              :находитсяНаТерритории :ТерриторияУсадьбы ;
+              :годОснования "1895"^^xsd:gYear ;
+              :количествоДеревьев 120 ;
+              :название "Липовая аллея"^^xsd:string ;
+              :площадьГа 0.5 ;
+              :типОзеленения "аллейная посадка"^^xsd:string .
+
+
+###  http://example.org/amk#МаршрутПоГлавномуДому
+:МаршрутПоГлавномуДому rdf:type owl:NamedIndividual ,
+                                :МаршрутЭкскурсии ;
+                       :маршрутПроходитЧерезЗал :ЗалКабинет ,
+                                                :ЗалПарадный ;
+                       :доступностьДляМаломобильных "false"^^xsd:boolean ;
+                       :количествоТочек 8 ;
+                       :название "Маршрут по главному дому"^^xsd:string ;
+                       :описание "Обход всех залов главного дома."^^xsd:string ;
+                       :расстояниеКм 0.3 .
+
+
+###  http://example.org/amk#МаршрутПоПарку
+:МаршрутПоПарку rdf:type owl:NamedIndividual ,
+                         :МаршрутЭкскурсии ;
+                :доступностьДляМаломобильных "true"^^xsd:boolean ;
+                :количествоТочек 6 ;
+                :название "Прогулочный маршрут по парку"^^xsd:string ;
+                :описание "Пешая прогулка по территории усадьбы."^^xsd:string ;
+                :расстояниеКм 1.5 .
+
+
+###  http://example.org/amk#МаршрутПоЭкспозициям
+:МаршрутПоЭкспозициям rdf:type owl:NamedIndividual ,
+                               :МаршрутЭкскурсии ;
+                      :маршрутПроходитЧерезЗал :ЗалАрхив ,
+                                               :ЗалКабинет ;
+                      :доступностьДляМаломобильных "true"^^xsd:boolean ;
+                      :количествоТочек 12 ;
+                      :название "Маршрут по экспозициям"^^xsd:string ;
+                      :описание "Посещение основных экспозиций главного дома и флигеля."^^xsd:string ;
+                      :расстояниеКм 0.7 .
+
+
+###  http://example.org/amk#МастерКласс
+:МастерКласс rdf:type owl:NamedIndividual ,
+                      :Досуг ;
+             :длительностьМин 60 ;
+             :название "Мастер-класс «Перо и чернила»"^^xsd:string ;
+             :описание "Каллиграфия пером и чернилами по образцам XIX века."^^xsd:string ;
+             :стоимостьРуб 350.00 .
+
+
+###  http://example.org/amk#МастерскаяДокументов
+:МастерскаяДокументов rdf:type owl:NamedIndividual ,
+                               :Мастерская ;
+                      :мастерскаяПриМузее :УсадьбаПисателя ;
+                      :количествоРабочихМест 2 ;
+                      :название "Мастерская реставрации документов"^^xsd:string ;
+                      :оснащение "климат-контроль, пресс, химреактивы"^^xsd:string ;
+                      :площадьМ2 40.0 ;
+                      :специализация "реставрация бумаги и рукописей"^^xsd:string .
+
+
+###  http://example.org/amk#МастерскаяРеставрации
+:МастерскаяРеставрации rdf:type owl:NamedIndividual ,
+                                :Мастерская ;
+                       :мастерскаяПриМузее :УсадьбаПисателя ;
+                       :количествоРабочихМест 4 ;
+                       :название "Мастерская реставрации"^^xsd:string ;
+                       :оснащение "столярный верстак, вытяжка, инструменты"^^xsd:string ;
+                       :площадьМ2 65.0 ;
+                       :специализация "реставрация мебели и дерева"^^xsd:string .
+
+
+###  http://example.org/amk#Никитин
+:Никитин rdf:type owl:NamedIndividual ,
+                  :Реставратор ;
+         :работаетВ :УсадьбаПисателя ;
+         :реставрирует :РукописьЕвгенияОнегина ;
+         :ФИО "Никитин Сергей Олегович"^^xsd:string ;
+         :должность "реставратор"^^xsd:string ;
+         :стажЛет 7 ;
+         :табельныйНомер "EMP-202"^^xsd:string .
+
+
+###  http://example.org/amk#ОбъектРегиональногоЗначения
+:ОбъектРегиональногоЗначения rdf:type owl:NamedIndividual ,
+                                      :КультурноеНаследие ;
+                             :название "Объект культурного наследия регионального значения"^^xsd:string ;
+                             :описание "Флигель и парковая зона включены в региональный реестр."^^xsd:string .
+
+
+###  http://example.org/amk#ОбъектФедеральногоЗначения
+:ОбъектФедеральногоЗначения rdf:type owl:NamedIndividual ,
+                                     :КультурноеНаследие ;
+                            :название "Объект культурного наследия федерального значения"^^xsd:string ;
+                            :описание "Усадебный комплекс включён в реестр объектов культурного наследия РФ."^^xsd:string .
+
+
+###  http://example.org/amk#Орлова
+:Орлова rdf:type owl:NamedIndividual ,
+                 :Реставратор ;
+        :работаетВ :УсадьбаПисателя ;
+        :реставрирует :ПисьменныйСтол ;
+        :ФИО "Орлова Елена Викторовна"^^xsd:string ;
+        :должность "реставратор высшей категории"^^xsd:string ;
+        :стажЛет 10 ;
+        :табельныйНомер "EMP-201"^^xsd:string .
+
+
+###  http://example.org/amk#Петрова
+:Петрова rdf:type owl:NamedIndividual ,
+                  :Посетитель ;
+         :покупаетБилет :Билет0002 ;
+         :посещает :УсадьбаПисателя ;
+         :посещаетМероприятие :ЭкскурсияЛитМаршрут ;
+         :email "petrova@example.org"^^xsd:string ;
+         :ФИО "Петрова Мария Игоревна"^^xsd:string ;
+         :телефон "+7-900-111-00-22"^^xsd:string .
+
+
+###  http://example.org/amk#ПикникВПарке
+:ПикникВПарке rdf:type owl:NamedIndividual ,
+                       :Досуг ;
+              :длительностьМин 120 ;
+              :название "Пикник в парке усадьбы"^^xsd:string ;
+              :описание "Организованный пикник на территории липовой аллеи."^^xsd:string ;
+              :стоимостьРуб 500.00 .
+
+
+###  http://example.org/amk#ПисьменныйСтол
+:ПисьменныйСтол rdf:type owl:NamedIndividual ,
+                         :Экспонат ;
+                :расположенВЗале :ЗалКабинет ;
+                :годСоздания "1885"^^xsd:gYear ;
+                :инвентарныйНомер "EXP-001"^^xsd:string ;
+                :материал "дерево"^^xsd:string ;
+                :название "Письменный стол"^^xsd:string ;
+                :состояние "хорошее"^^xsd:string .
+
+
+###  http://example.org/amk#ПисьмоЧаадаеву
+:ПисьмоЧаадаеву rdf:type owl:NamedIndividual ,
+                         :Документ ;
+                :написанАвтором :Пушкин ;
+                :расположенВЗале :ЗалАрхив ;
+                :авторДокумента "Пушкин Александр Сергеевич"^^xsd:string ;
+                :годСоздания "1836"^^xsd:gYear ;
+                :жанр "эпистолярный"^^xsd:string ;
+                :инвентарныйНомер "DOC-001"^^xsd:string ;
+                :количествоСтраниц 4 ;
+                :название "Письмо П.Я. Чаадаеву"^^xsd:string .
+
+
+###  http://example.org/amk#Пушкин
+:Пушкин rdf:type owl:NamedIndividual ,
+                 :Писатель ;
+        :ФИО "Пушкин Александр Сергеевич"^^xsd:string ;
+        :годыЖизни "1799–1837"^^xsd:string ;
+        :датаРождения "1799-06-06"^^xsd:date ;
+        :количествоПроизведений 700 ;
+        :литературноеНаправление "романтизм, реализм"^^xsd:string ;
+        :описание "Великий русский поэт и писатель, основоположник современного русского литературного языка."^^xsd:string .
+
+
+###  http://example.org/amk#Розарий
+:Розарий rdf:type owl:NamedIndividual ,
+                  :Парк ;
+         :находитсяНаТерритории :ТерриторияУсадьбы ;
+         :годОснования "1910"^^xsd:gYear ;
+         :количествоДеревьев 0 ;
+         :название "Розарий усадьбы"^^xsd:string ;
+         :площадьГа 0.15 ;
+         :типОзеленения "цветочные клумбы"^^xsd:string .
+
+
+###  http://example.org/amk#РукописьЕвгенияОнегина
+:РукописьЕвгенияОнегина rdf:type owl:NamedIndividual ,
+                                 :Документ ;
+                        :написанАвтором :Пушкин ;
+                        :расположенВЗале :ЗалАрхив ;
+                        :авторДокумента "Пушкин Александр Сергеевич"^^xsd:string ;
+                        :годСоздания "1823"^^xsd:gYear ;
+                        :жанр "роман в стихах"^^xsd:string ;
+                        :инвентарныйНомер "DOC-002"^^xsd:string ;
+                        :количествоСтраниц 48 ;
+                        :название "Рукопись «Евгений Онегин» (глава первая)"^^xsd:string .
+
+
+###  http://example.org/amk#Сидоров
+:Сидоров rdf:type owl:NamedIndividual ,
+                  :Посетитель ;
+         :покупаетБилет :Билет0003 ;
+         :посещает :УсадьбаПисателя ;
+         :посещаетМероприятие :ЛекцияОТворчестве ;
+         :email "sidorov@example.org"^^xsd:string ;
+         :ФИО "Сидоров Алексей Дмитриевич"^^xsd:string .
+
+
+###  http://example.org/amk#Смирнова
+:Смирнова rdf:type owl:NamedIndividual ,
+                   :Экскурсовод ;
+          :проводит :ЭкскурсияИстория ;
+          :работаетВ :УсадьбаПисателя ;
+          :ФИО "Смирнова Анна Сергеевна"^^xsd:string ;
+          :должность "старший экскурсовод"^^xsd:string ;
+          :стажЛет 5 ;
+          :табельныйНомер "EMP-101"^^xsd:string ;
+          :телефон "+7-900-111-22-33"^^xsd:string .
+
+
+###  http://example.org/amk#СтатусВРазработке
+:СтатусВРазработке rdf:type owl:NamedIndividual ,
+                            :ЭкспозицияРазрабатывается ;
+                   :название "Разрабатывается"^^xsd:string .
+
+
+###  http://example.org/amk#СтатусЗакрыта
+:СтатусЗакрыта rdf:type owl:NamedIndividual ,
+                        :ЭкспозицияЗакрытаДляПосещения ;
+               :название "Закрыта для посещения"^^xsd:string .
+
+
+###  http://example.org/amk#СтатусОткрыта
+:СтатусОткрыта rdf:type owl:NamedIndividual ,
+                        :ЭкспозицияОткрытаДляПосещения ;
+               :название "Открыта для посещения"^^xsd:string .
+
+
+###  http://example.org/amk#ТерриторияСада
+:ТерриторияСада rdf:type owl:NamedIndividual ,
+                         :Территория ;
+                :название "Фруктовый сад"^^xsd:string ;
+                :описание "Историческая часть усадьбы с плодовыми деревьями."^^xsd:string ;
+                :площадьГа 0.8 .
+
+
+###  http://example.org/amk#ТерриторияУсадьбы
+:ТерриторияУсадьбы rdf:type owl:NamedIndividual ,
+                            :Территория ;
+                   :название "Территория усадьбы"^^xsd:string ;
+                   :описание "Парк, аллеи, хозяйственные постройки и прогулочные маршруты."^^xsd:string ;
+                   :площадьГа 4.2 .
+
+
+###  http://example.org/amk#УсадьбаПисателя
+:УсадьбаПисателя rdf:type owl:NamedIndividual ,
+                          :МузейУсадьба ;
+                 :расположеноНа :ТерриторияУсадьбы ;
+                 :адрес "г. N, ул. Примерная, д. 1"^^xsd:string ;
+                 :годПостройки "1890"^^xsd:gYear ;
+                 :название "Музей-усадьба А.С. Пушкина"^^xsd:string ;
+                 :площадьМ2 1250.0 ;
+                 :часыРаботы "Вт–Вс 10:00–18:00"^^xsd:string ;
+                 :этажность 2 .
+
+
+###  http://example.org/amk#ФлигельУсадьбы
+:ФлигельУсадьбы rdf:type owl:NamedIndividual ,
+                         :МузейУсадьба ;
+                :расположеноНа :ТерриторияУсадьбы ;
+                :адрес "г. N, ул. Примерная, д. 1, стр. 2"^^xsd:string ;
+                :годПостройки "1905"^^xsd:gYear ;
+                :название "Флигель"^^xsd:string ;
+                :площадьМ2 320.0 ;
+                :этажность 1 .
+
+
+###  http://example.org/amk#ЧернильныйНабор
+:ЧернильныйНабор rdf:type owl:NamedIndividual ,
+                          :Экспонат ;
+                 :расположенВЗале :ЗалКабинет ;
+                 :годСоздания "1890"^^xsd:gYear ;
+                 :инвентарныйНомер "EXP-004"^^xsd:string ;
+                 :материал "бронза, стекло"^^xsd:string ;
+                 :название "Чернильный набор"^^xsd:string ;
+                 :состояние "хорошее"^^xsd:string .
+
+
+###  http://example.org/amk#ЭкскурсияДляДетей
+:ЭкскурсияДляДетей rdf:type owl:NamedIndividual ,
+                            :Экскурсия ;
+                   :проводитсяВ :УсадьбаПисателя ;
+                   :длительностьМин 40 ;
+                   :максРазмерГруппы 25 ;
+                   :название "Экскурсия «Сказки усадьбы» (детская)"^^xsd:string ;
+                   :стоимостьРуб 300.00 ;
+                   :язык "русский"^^xsd:string .
+
+
+###  http://example.org/amk#ЭкскурсияИстория
+:ЭкскурсияИстория rdf:type owl:NamedIndividual ,
+                           :Экскурсия ;
+                  :имеетМаршрут :МаршрутПоГлавномуДому ;
+                  :посещаетЭкспозицию :ЭкспозицияКабинетПисателя ;
+                  :проводитсяВ :УсадьбаПисателя ;
+                  :длительностьМин 60 ;
+                  :максРазмерГруппы 20 ;
+                  :название "Экскурсия «История усадьбы»"^^xsd:string ;
+                  :стоимостьРуб 450.00 ;
+                  :язык "русский"^^xsd:string .
+
+
+###  http://example.org/amk#ЭкскурсияЛитМаршрут
+:ЭкскурсияЛитМаршрут rdf:type owl:NamedIndividual ,
+                              :Экскурсия ;
+                     :имеетМаршрут :МаршрутПоЭкспозициям ;
+                     :посещаетЭкспозицию :ЭкспозицияАрхив ;
+                     :проводитсяВ :УсадьбаПисателя ;
+                     :длительностьМин 75 ;
+                     :максРазмерГруппы 15 ;
+                     :название "Экскурсия «Литературный маршрут»"^^xsd:string ;
+                     :стоимостьРуб 550.00 ;
+                     :язык "русский"^^xsd:string .
+
+
+###  http://example.org/amk#ЭкспозицияАрхив
+:ЭкспозицияАрхив rdf:type owl:NamedIndividual ,
+                          :Экспозиция ;
+                 :имеетСтатусЭкспозиции :СтатусОткрыта ;
+                 :экспозицияВМузее :УсадьбаПисателя ;
+                 :датаОткрытия "1982-09-01"^^xsd:date ;
+                 :количествоЭкспонатов 56 ;
+                 :название "Экспозиция «Архив»"^^xsd:string ;
+                 :описание "Рукописи, письма и архивные материалы."^^xsd:string .
+
+
+###  http://example.org/amk#ЭкспозицияБытУсадьбы
+:ЭкспозицияБытУсадьбы rdf:type owl:NamedIndividual ,
+                               :Экспозиция ;
+                      :имеетСтатусЭкспозиции :СтатусОткрыта ;
+                      :экспозицияВМузее :ФлигельУсадьбы ;
+                      :датаОткрытия "2010-04-20"^^xsd:date ;
+                      :количествоЭкспонатов 42 ;
+                      :название "Экспозиция «Быт усадьбы»"^^xsd:string ;
+                      :описание "Предметы повседневного быта XIX века."^^xsd:string .
+
+
+###  http://example.org/amk#ЭкспозицияКабинетПисателя
+:ЭкспозицияКабинетПисателя rdf:type owl:NamedIndividual ,
+                                    :Экспозиция ;
+                           :имеетСтатусЭкспозиции :СтатусОткрыта ;
+                           :экспозицияВМузее :УсадьбаПисателя ;
+                           :датаОткрытия "1975-05-15"^^xsd:date ;
+                           :количествоЭкспонатов 34 ;
+                           :название "Экспозиция «Кабинет А.С. Пушкина»"^^xsd:string ;
+                           :описание "Мемориальный интерьер с рабочим местом А.С. Пушкина."^^xsd:string .
+
+
+###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi
